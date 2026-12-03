@@ -17,20 +17,29 @@ let productCategory = {
 const ProductList = ({type}) => {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [total, setTotal] = useState(0);
+    const [page, setPage] = useState(1);
+
+    const limit = 10;
+    let skip = (page - 1) * limit;
 
     useEffect(() => {
-        setLoading(true);
-        axios.get(`https://dummyjson.com/products/search?q=${productCategory[type]}&limit=10`)
+        skip = (page - 1) * 10;
+        if(products.length === 0){
+            setLoading(true);
+        }
+        axios.get(`https://dummyjson.com/products/search?q=${productCategory[type]}&skip=${skip}&limit=${limit}`)
         .then((response) => {
-            setProducts(response.data.products);
-            console.log("data", response.data.products, type)
+            setProducts((old) => [...old, ...response.data.products]);
+            setTotal(response.data.total)
+            console.log("data", products, type)
             setLoading(false);
         })
         .catch((error)=> {
             setLoading(false);
             console.error("Error fetching products:", error);
         })
-    }, []);
+    }, [page]);
     return (
         <div>
             { loading ? <Spinner loading={loading}/> :
@@ -61,6 +70,21 @@ const ProductList = ({type}) => {
                     [&::scroll-button(*)]:[align-self:anchor-center]
                     [&::scroll-button(left)]:[left:calc(anchor(left)_+_2px)]
                     [&::scroll-button(right)]:[right:calc(anchor(right)_+_2px)]'
+
+                    onScroll={(e) => {
+                        const slider = e.target;
+
+                        // 1. Has the user scrolled to (almost) the right end?
+                        const isNearEnd = slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 100;
+
+                        // 2. Are there products we haven't loaded yet?
+                        const hasMore = products.length < total;
+
+                        // 3. Only fetch if all three are true
+                        if (isNearEnd && hasMore && !loading) {
+                            setPage(page + 1);   // fetch the next page
+                        }
+                    }}
                 >
                         {
                             products.map((item) => {

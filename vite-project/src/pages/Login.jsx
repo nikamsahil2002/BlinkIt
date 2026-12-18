@@ -15,23 +15,23 @@ const Login = () => {
     e.preventDefault();
     setLoading(true);
     
-    fetch('https://dummyjson.com/auth/login', {
+    fetch('http://localhost:5000/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        username: email,
-        password: password,
-        expiresInMins: 0.5, 
-      }),
-      credentials: 'include'
+      body: JSON.stringify({ email, password }),
     })
-    .then(res => {
-      console.log(res);
-      // setLoading(false);
+    .then(async (res) => {
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message);
+      return data;
+    })
+    .then((data) => {
+      localStorage.setItem('token', data.token);
+      navigate('/'); 
     })
     .catch((error)=> {
       console.log(error);
-      // setLoading(false);
+      setLoading(false);
     });
   }
   return (

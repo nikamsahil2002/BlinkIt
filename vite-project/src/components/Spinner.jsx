@@ -2,11 +2,11 @@ import { ClipLoader } from 'react-spinners';
 
 const Spinner = ({ loading }) => {
   return (
-    <div className="flex justify-center items-center h-[80vh]">
+    <div>
       <ClipLoader
-        color="#36d7b7"
+        color= "white"
         loading={loading}
-        size={50}
+        size={25}
         aria-label="Loading Spinner"
       />
     </div>

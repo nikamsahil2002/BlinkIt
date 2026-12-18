@@ -2,11 +2,13 @@ import { useState } from 'react'
 import banner from '../assets/blinkit-banner-2.webp'
 import './Login.css'
 import Spinner from '../components/Spinner';
+import { FaEyeSlash, FaEye } from "react-icons/fa";
 
 
 const Login = () => {
   const[email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const handleSubmit = async(e)=>{
@@ -56,13 +58,21 @@ const Login = () => {
               <label className='required'>
                 Password
               </label>
-              <input 
-                type="password" 
-                onChange={(e)=> setPassword(e.target.value)}
-                value={password}
-                placeholder="Enter your password"
-                className='form-input'
-              />
+              <div className="password-container">
+                <input 
+                  type={showPassword ? "text" : "password"}
+                  onChange={(e)=> setPassword(e.target.value)}
+                  value={password}
+                  placeholder="Enter your password"
+                  className='form-input'
+                />
+                <span
+                  className="eye-icon"
+                  onClick={() => setShowPassword(!showPassword)}
+                >
+                {showPassword ? <FaEyeSlash /> : <FaEye />}
+                </span>
+              </div>
               <div className='footer-feilds'>
                 <div className='remember-me'><input type='checkbox' /><p>Remember me</p></div>
                 <p>Forgot Password?</p>

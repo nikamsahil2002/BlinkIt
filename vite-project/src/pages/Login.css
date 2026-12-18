@@ -55,8 +55,9 @@
     border: 1px solid rgb(173, 169, 169);
     border-radius: 20px;
     height: 40px;
-    width: 250px;
+    width: 100%;
     padding-left: 20px;
+    padding-right: 45px;     /* keeps long text from going under the eye icon */
     font: inherit;
     font-size: small;
 }
@@ -73,6 +74,10 @@
     padding-top: 2px;
 }
 
+.password-container{
+    position: relative;      /* makes this the reference box for the icon */
+}
+
 .button:hover{
     background-color: rgb(122, 122, 161);
 }
@@ -87,4 +92,13 @@
 .remember-me{
     display: flex;
     gap: 5px;
+}
+
+.eye-icon{
+    position: absolute;      /* floats the icon over the input */
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);   /* centres it vertically */
+    cursor: pointer;
+    display: flex;
 }

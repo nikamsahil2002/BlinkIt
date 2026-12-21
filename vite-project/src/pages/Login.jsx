@@ -3,6 +3,7 @@ import banner from '../assets/blinkit-banner-2.webp'
 import './Login.css'
 import Spinner from '../components/Spinner';
 import { FaEyeSlash, FaEye } from "react-icons/fa";
+import { useNavigate } from 'react-router-dom';
 
 
 const Login = () => {
@@ -11,6 +12,7 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
   const handleSubmit = async(e)=>{
     e.preventDefault();
     setLoading(true);
@@ -27,7 +29,7 @@ const Login = () => {
     })
     .then((data) => {
       localStorage.setItem('token', data.token);
-      navigate('/'); 
+      navigate("/"); 
     })
     .catch((error)=> {
       console.log(error);

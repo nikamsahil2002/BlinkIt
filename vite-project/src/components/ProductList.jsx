@@ -32,7 +32,6 @@ const ProductList = ({type}) => {
         .then((response) => {
             setProducts((old) => [...old, ...response.data.products]);
             setTotal(response.data.total)
-            console.log("data", products, type)
             setLoading(false);
         })
         .catch((error)=> {

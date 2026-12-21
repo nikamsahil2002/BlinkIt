@@ -3,10 +3,13 @@ import logo from '../assets/logo.png'
 import { IoSearch } from "react-icons/io5";
 import { LuShoppingCart } from "react-icons/lu";
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 const Header = () => {
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
+
+  const { user } = useAuth();
   
   return (
     <header className='h-25 shadow-md fixed top-0 left-0 right-0 z-50 bg-white'>
@@ -24,7 +27,7 @@ const Header = () => {
             <IoSearch className='h-5 w-5' />
             <input value={search} onChange={e => setSearch(e.target.value)} className='focus:outline-hidden w-full'/>
           </div>
-            <button className=' px-5 py-3 text-font-["Okra-Medium",_sans-serif] text-xl cursor-pointer' onClick={()=> {navigate("/login")}}>Login</button>
+            { user ? <button className=' px-5 py-3 text-font-["Okra-Medium",_sans-serif] text-xl cursor-pointer' onClick={()=> {navigate("/login")}}>Login</button> : <button className=' px-5 py-3 text-font-["Okra-Medium",_sans-serif] text-xl cursor-pointer' onClick={()=> {navigate("/login")}}>Login</button>}
             <button className='flex items-center px-6 py-3 bg-gray-200 shadow-md rounded-md text-white gap-2 font-bold text-base'><LuShoppingCart className='h-6 w-6' strokeWidth={3}/>My Cart</button>
         </div>
     </header>

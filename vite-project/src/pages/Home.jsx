@@ -3,6 +3,7 @@ import Product from '../components/Product';
 import ProductType from '../components/ProductType';
 
 const Home = () => {
+  
   return (
     <div>
       <Banner/>

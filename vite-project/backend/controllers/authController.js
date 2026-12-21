@@ -57,7 +57,7 @@ export const login = async (req, res) => {
     if (!user || !(await user.matchPassword(password))) {
       return res.status(401).json({ message: 'Invalid email or password' });
     }
-
+    console.log('User logged in:', user.email);
     return res.json({ token: signToken(user._id), user: publicUser(user) });
   } catch (error) {
     console.error(error);

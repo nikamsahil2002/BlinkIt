@@ -1,10 +1,71 @@
 .user-profile{ 
-    background-color: #f0f0f0;  
-    position: absolute; 
-    width: 100%;
-    height: 100%;    
+    background-color: white;  
+    position: fixed; 
+    z-index: 100;
+    width: 500px;
+    height: 300px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .user-profile-content{
-    height: 100vh;
+    padding: 20px;
+}
+
+.header{
+    display: flex;
+    justify-content: space-between;
+}
+
+.close{
+    padding-top: 5px;
+    width: 20px;
+    height: 20px;
+}
+
+.user-profile-title{
+    font-size: 24px;
+    font-weight: medium;
+    margin-bottom: 15px;
+}
+
+.user-name-feild{
+    font-size: 15px;
+    font-weight: small;
+    margin-bottom: 10px;
+}
+
+.user-input{
+    border: 1px solid rgb(173, 169, 169);
+    border-radius: 15px;
+    height: 30px;
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 10px;
+    font-size: 12px;
+    font-weight: small;
+}
+
+.user-buttons{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.user-button{
+    font-size: 15px;
+    font-weight: small;
+    background-color: aliceblue; 
+    padding: 10px;
+    border-radius: 20px;
+    width: 100%;
+}
+
+.user-button:hover{
+    background-color: rgb(122, 122, 161);
 }

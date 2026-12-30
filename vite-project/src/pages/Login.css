@@ -5,6 +5,7 @@
 .bannerImage1{
     width: 100%;
     height: 100vh;
+    object-fit: cover;
 }
 
 .form-parent {
@@ -13,7 +14,7 @@
     width: 50%;
     display: flex;
     justify-content: center;
-
+    height: 100vh;
     align-items: center;
 }
 

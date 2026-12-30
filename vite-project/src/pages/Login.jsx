@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import toast from 'react-hot-toast';
 import banner from '../assets/blinkit-banner-2.webp'
 import './Login.css'
 import Spinner from '../components/Spinner';
 import { FaEyeSlash, FaEye } from "react-icons/fa";
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 
 const Login = () => {
@@ -13,6 +15,8 @@ const Login = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const { setUser } = useAuth();
+
   const handleSubmit = async(e)=>{
     e.preventDefault();
     setLoading(true);
@@ -27,12 +31,14 @@ const Login = () => {
       if (!res.ok) throw new Error(data.message);
       return data;
     })
-    .then((data) => {
+    .then(async (data) => {
       localStorage.setItem('token', data.token);
+      setUser(data.user);
       navigate("/"); 
     })
     .catch((error)=> {
       console.log(error);
+      toast.error(error.message || 'Something went wrong');
       setLoading(false);
     });
   }

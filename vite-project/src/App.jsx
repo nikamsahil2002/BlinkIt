@@ -10,8 +10,8 @@ function App() {
 
   return (
     <>
-      <Header setShowUserProfile={setShowUserProfile} />
-      { showUserProfile && <UserProfile/>}
+      <Header setShowUserProfile={setShowUserProfile}/>
+      { showUserProfile && <UserProfile setShowUserProfile={setShowUserProfile} />}
       <main className="min-h-[80vh] pt-20">
         <Outlet />
       </main>

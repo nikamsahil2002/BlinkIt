@@ -1,16 +1,19 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import logo from '../assets/logo.png'
 import { IoSearch } from "react-icons/io5";
 import { LuShoppingCart } from "react-icons/lu";
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import UserProfile from './UserProfile';
 
 const Header = ({setShowUserProfile}) => {
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
 
   const { user } = useAuth();
+
+  useEffect(()=> {
+
+  }, [user])
   
   return (
     <header className='h-25 shadow-md fixed top-0 left-0 right-0 z-50 bg-white'>

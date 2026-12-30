@@ -6,6 +6,7 @@ import { RouterProvider } from 'react-router-dom'
 
 import axios from 'axios';
 import { AuthProvider } from './context/AuthContext.jsx'
+import { Toaster } from 'react-hot-toast'
 
 axios.interceptors.request.use(
   (config) => {
@@ -27,6 +28,7 @@ createRoot(document.getElementById('root')).render(
   <AuthProvider>
     <StrictMode>
       <RouterProvider router={router} />
-    </StrictMode>,
+      <Toaster position="top-right" />
+    </StrictMode>
   </AuthProvider>
 )
